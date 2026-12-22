@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# .githooks/pre-commit
+# 公开仓库护栏：暂存内容命中公司内部关键词时拦下 commit
+set -euo pipefail
+
+KW='ctrip|携程|tripcorp|idev|captain|qconfig|伏羲|ubt|商旅|vbk|testhub|xiaobang|工号|内网'
+
+[ -z "$(git diff --cached --name-only --diff-filter=ACM)" ] && exit 0
+
+hits=$(git grep --cached -InE "$KW" -- . ':(exclude).githooks' 2>/dev/null || true)
+if [ -n "$hits" ]; then
+  echo "$hits" >&2
+  echo "命中内部关键词，commit 已拦下" >&2
+  exit 1
+fi

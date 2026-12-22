@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- read-full 骨架：复制本文件 → 改 <title> → 用真实内容替换 main 里的示例区块。
+     不要引入任何外部资源；不要改配色令牌与字体栈。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{标题}} · 中文精译</title>
+<style>
+:root{
+  --sans:-apple-system,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --canvas:#fcfbf8; --surface:#f5f3ee; --surface2:#ebe8e0;
+  --ink:#2e2d2a; --ink-soft:#4a4945; --muted:#64635e; --tertiary:#706e68;
+  --line:#d8d5cc; --line-soft:#ece9e1; --accent:#93ae97; --accent-ink:#4b7051;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:0 44px 96px;background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:17.5px;line-height:1.8;overflow-wrap:break-word}
+.wrap{display:grid;grid-template-columns:minmax(296px,1fr) minmax(0,86ch) minmax(0,1fr);gap:0}
+.wrap>*{min-width:0}
+main{grid-column:2;min-width:0;max-width:86ch}
+p{margin:0 0 1.15em}
+strong{font-weight:700}
+em{font-style:italic}
+a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{border-bottom-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface);padding:.1em .35em;border-radius:2px}
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.7;background:var(--surface);border-left:2px solid var(--line);padding:14px 18px;margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre code{background:none;padding:0;font-size:inherit}
+h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+ul,ol{padding-left:1.5em;margin:0 0 1.15em}
+li{margin-bottom:.5em}
+.eyebrow{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0;color:var(--accent-ink)}
+.toc{position:sticky;top:26px;align-self:start;grid-row:1/-1;grid-column:1;justify-self:end;width:224px;margin-right:72px;padding:16px 0;max-height:calc(100dvh - 52px);overflow-y:auto;font-family:var(--sans)}
+.toc::-webkit-scrollbar{width:2px}
+.toc::-webkit-scrollbar-thumb{background:var(--line)}
+.toc-title{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0;color:var(--tertiary);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.toc a{display:block;font-size:12.5px;line-height:1.4;color:var(--muted);border:0;border-left:1px solid transparent;padding:5px 0 5px 11px;margin-left:-1px}
+.toc a:hover{color:var(--ink)}
+.toc a.active{color:var(--ink);border-left-color:var(--accent);font-weight:600}
+.toc a.sub{font-size:11.5px;padding-left:24px;color:var(--tertiary)}
+.hero{padding:76px 0 34px}
+.hero h1{font-size:clamp(31px,4.2vw,44px);line-height:1.16;margin:16px 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:0 34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;font-family:var(--sans);font-size:12.5px;line-height:1.6;color:var(--muted)}
+.meta b{display:block;font-size:11px;letter-spacing:0;color:var(--tertiary);font-weight:600}
+.sec{scroll-margin-top:24px;margin:76px 0 26px;padding-top:26px;border-top:1px solid var(--line)}
+.hero+.sec{border-top:0;margin-top:20px;padding-top:0}
+#s0{scroll-margin-top:24px}
+.sec h2{font-size:clamp(24px,2.7vw,31px);line-height:1.24;margin:12px 0 12px}
+.sec .dek{font-size:16px;line-height:1.65;color:var(--muted);margin:0}
+h3{font-size:21px;margin:44px 0 14px;line-height:1.32}
+h4{font-size:17px;margin:28px 0 10px;line-height:1.4}
+.lede{font-size:19px;line-height:1.7}
+.item{border-left:2px solid var(--accent);padding:2px 0 2px 22px;margin:30px 0}
+.item.flat{border-left-color:var(--line)}
+.item-head{margin-bottom:12px}
+.item-head h3{margin:6px 0 8px;font-size:20px}
+.badge{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0;color:var(--accent-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--sans)}
+.chip{font-family:var(--sans);font-size:11.5px;letter-spacing:0;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:2px 6px;white-space:nowrap}
+.item>:last-child{margin-bottom:0}
+.note{background:var(--surface);border-left:2px solid var(--line);padding:16px 22px;margin:28px 0}
+.note.mark{border-left-color:var(--accent)}
+.note .nt{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0;color:var(--muted);margin:0 0 9px}
+.note>:last-child{margin-bottom:0}
+.pull{margin:44px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pull p{font-size:21px;line-height:1.6;margin:0}
+.tw{margin:28px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13.5px;line-height:1.6}
+th{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0;color:var(--tertiary);text-align:left;padding:10px 18px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 18px 13px 0;border-bottom:1px solid var(--line-soft);vertical-align:top}
+td:first-child{font-weight:600}
+.figure{font-family:var(--mono);white-space:nowrap;color:var(--accent-ink)}
+details{margin:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+summary{padding:12px 0;font-family:var(--sans);font-size:12.5px;letter-spacing:0;color:var(--muted);cursor:pointer;list-style:none;display:flex;gap:9px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'+';color:var(--accent)}
+details[open] summary::before{content:'–'}
+summary:hover{color:var(--ink)}
+details .body{padding:2px 0 18px;font-size:16px}
+details .body>:last-child{margin-bottom:0}
+footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--line);font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--muted)}
+@media (max-width:1000px){
+  body{padding:0 20px 64px;font-size:17px}
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .toc,main{grid-column:1;width:auto;justify-self:stretch}
+  main{max-width:none}
+  .toc{position:sticky;top:0;z-index:40;grid-row:auto;max-height:none;display:flex;gap:2px;overflow-x:auto;background:var(--canvas);border-bottom:1px solid var(--line);padding:9px 20px;margin:0 -20px}
+  .toc::-webkit-scrollbar{display:none}
+  .toc-title{display:none}
+  .toc a{white-space:nowrap;flex-shrink:0;border-left:0;border-bottom:1px solid transparent;padding:5px 9px;margin:0;font-size:11.5px}
+  .toc a.active{border-left:0;border-bottom-color:var(--accent)}
+  .toc a.sub{display:none}
+  .hero{padding-top:38px}
+  .sec{scroll-margin-top:52px;margin-top:52px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{
+  body{padding:0;background:#fff;color:#000;font-size:11pt}
+  .toc{display:none}
+  .wrap{display:block;max-width:none}
+  main{max-width:none}
+  .sec{break-before:page}
+  .item,.note,table,details,pre{break-inside:avoid}
+  details .body{display:block!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="toc-title">目录</div>
+  <a href="#s0">开篇</a>
+  <a href="#s1">1 · {{章节名}}</a>
+  <a href="#s1b" class="sub">{{小节名}}</a>
+</nav>
+<main>
+
+<header class="hero">
+  <div class="eyebrow">{{机构或来源}} · 中文精译</div>
+  <h1>{{标题}}</h1>
+  <div class="meta">
+    <div><b>发布</b>{{日期}}</div>
+    <div><b>原文篇幅</b>{{页数或字数}}</div>
+    <div><b>作者</b>{{作者或机构}}</div>
+    <div><b>覆盖区间</b>{{时间范围}}</div>
+  </div>
+</header>
+
+<!-- 报头下面直接进入正文：不写概述段、关键数字条、核心判断框。原文自己有开头导语时放进 #s0（不加小节标题，目录第一项「开篇」）；没有导语就删掉 #s0 和目录里的「开篇」。 -->
+<div id="s0">
+<p>{{原文开头导语，作者原话，逐段转述}}</p>
+</div>
+
+<div class="sec" id="s1">
+  <div class="eyebrow">§ 1 — {{原文英文小节名}}</div><h2>{{中文小节名}}</h2>
+  <p class="dek">{{一句话说明本节讲什么}}</p>
+</div>
+<p>{{正文段落，逐段转述，一段写一行}}</p>
+
+<article class="item">
+  <div class="item-head"><div class="badge">{{条目编号}}</div><h3>{{条目标题}}</h3>
+    <div class="chips"><span class="chip">{{标签}}</span><span class="chip">{{标签}}</span></div></div>
+  <p>{{条目导语}}</p>
+  <ul><li>{{要点，含全部数字与限定语}}</li></ul>
+</article>
+
+<div class="pull"><p>{{值得单独拎出的一句话，只用一到两次}}</p></div>
+
+<div class="tw"><table>
+<thead><tr><th>{{维度}}</th><th>{{维度}}</th></tr></thead>
+<tbody><tr><td>{{主体}}</td><td class="figure">{{数字}}</td></tr></tbody>
+</table></div>
+
+<details><summary>{{次要长枚举的标题}}</summary><div class="body"><p>{{内容}}</p></div></details>
+
+<footer>
+<p>本页是对《{{原文标题}}》（{{来源}}，{{日期}}）的中文精译，覆盖正文实质内容，包括具体数字、归因限定与作者的保留意见。<strong>未收录</strong>{{明确列出省略的部分及其去处}}。</p>
+<p style="font-size:12px;color:var(--tertiary)">纯 HTML + CSS，无外部依赖，可离线保存阅读，浏览器打印可直接存 PDF。</p>
+</footer>
+
+</main>
+</div>
+<script>
+(function(){
+  var toc=document.getElementById('toc');if(!toc)return;
+  var links=toc.querySelectorAll('a'),secs=[];
+  links.forEach(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)secs.push({el:el,a:a});});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){links.forEach(function(l){l.classList.remove('active');});
+      var m=secs.find(function(s){return s.el===e.target;});
+      if(m){m.a.classList.add('active');
+        if(window.innerWidth<=1000)m.a.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}}
+  });},{rootMargin:'-8% 0px -80% 0px'});
+  secs.forEach(function(s){io.observe(s.el);});
+  links.forEach(function(a){a.addEventListener('click',function(e){
+    e.preventDefault();var el=document.getElementById(a.getAttribute('href').slice(1));
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});});
+})();
+</script>
+</body>
+</html>
