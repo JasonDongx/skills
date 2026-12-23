@@ -17,7 +17,7 @@ window.SKILLS_CATALOG = {
     { id: 'frontend-design', label: '界面实验' }
   ],
 
-  // 新增产物时，把文件放到 showcase/ 下并在此追加一项即可在预览页自动展示
+  // 论文按 showcase/papers/<slug>/ 归档，精读页与原文 PDF 放在同一目录。
   showcase: [
     {
       id: 'resnet-2015-teaching',
@@ -54,6 +54,49 @@ window.SKILLS_CATALOG = {
         }
       ],
       tags: ['单文件离线 HTML', '内嵌原图裁切', '随附原论文 PDF']
+    },
+    {
+      id: 'alexnet-2012-teaching',
+      title: 'AlexNet｜一张图，怎样变成一千个类别的概率？',
+      meta: 'ImageNet Classification with Deep Convolutional Neural Networks · Krizhevsky et al., NIPS 2012',
+      category: 'paper-teaching',
+      categoryLabel: '论文互动精读',
+      skill: 'paper-teaching-html',
+      readingTime: '主线与练习约 30–40 分钟',
+      summary: '从 ReLU 训练曲线入手，追踪 224 像素裁剪如何通过双 GPU 卷积网络变成分类概率，并读懂 ImageNet 冠军成绩到底来自哪个模型与哪套评估设置。',
+      highlights: [
+        '先猜后揭晓：区分更快达到训练误差门槛和更低的测试误差',
+        '看图算参数：弄清跨卡连接与全连接层为何占大部分权重',
+        '拆开比较：单模型、多裁剪、七模型集成与监督预训练'
+      ],
+      entryUrl: './showcase/papers/alexnet/alexnet-teaching.html',
+      artifacts: [
+        { label: '打开互动精读页', url: './showcase/papers/alexnet/alexnet-teaching.html', kind: 'primary' },
+        { label: '原文 PDF', url: './showcase/papers/alexnet/alexnet-2012.pdf', kind: 'secondary' }
+      ],
+      tags: ['单文件离线 HTML', '内嵌原图裁切', '随附原论文 PDF']
+    },
+    {
+      id: 'transformer-2017-teaching',
+      title: 'Transformer｜能并行训练，为何还要逐词生成？',
+      meta: 'Attention Is All You Need · Vaswani et al., NIPS 2017 (arXiv v7)',
+      category: 'paper-teaching',
+      categoryLabel: '论文互动精读',
+      skill: 'paper-teaching-html',
+      readingTime: '主线与练习约 40–55 分钟',
+      summary: '手算一行 Q/K/V 注意力和遮罩，拆解编码器、解码器与交叉注意力，再用翻译、消融和句法结果检验「更快」与「更好」的边界。',
+      highlights: [
+        '动手改遮罩和缩放，观察同一组点积怎样改变权重与输出',
+        '区分并行训练、逐步生成、长序列的二次开销和短依赖路径',
+        '并列呈现英法 BLEU 的原文差异，解读附录中的注意力图'
+      ],
+      entryUrl: './showcase/papers/transformer/transformer-teaching.html',
+      artifacts: [
+        { label: '打开互动精读页', url: './showcase/papers/transformer/transformer-teaching.html', kind: 'primary' },
+        { label: '原文 PDF', url: './showcase/papers/transformer/transformer-2017.pdf', kind: 'secondary' },
+        { label: 'arXiv 1706.03762v7', url: 'https://arxiv.org/abs/1706.03762v7', kind: 'external' }
+      ],
+      tags: ['单文件离线 HTML', '内嵌原图裁切', '随附原论文 PDF']
     }
   ],
 
@@ -73,7 +116,7 @@ window.SKILLS_CATALOG = {
       summary: '依据可核查的论文原文，做成能替代通读的中文离线互动教学 HTML：先判后看、图解算例、对照边界与延迟复习。',
       triggers: ['把这篇 paper 做成 HTML', '做成中文互动精读页', '想用网页学这篇论文'],
       files: ['paper-teaching-html/SKILL.md'],
-      relatedShowcaseIds: ['resnet-2015-teaching']
+      relatedShowcaseIds: ['resnet-2015-teaching', 'alexnet-2012-teaching', 'transformer-2017-teaching']
     },
     {
       name: 'book-reading-html',
