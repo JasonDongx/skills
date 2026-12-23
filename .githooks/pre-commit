@@ -7,7 +7,8 @@ KW='ctrip|携程|tripcorp|idev|captain|qconfig|伏羲|ubt|商旅|vbk|testhub|xia
 
 [ -z "$(git diff --cached --name-only --diff-filter=ACM)" ] && exit 0
 
-hits=$(git grep --cached -InE "$KW" -- . ':(exclude).githooks' 2>/dev/null || true)
+# 跳过内嵌 data:...;base64, 图片数据行（像素编码随机含 3 字母词属误伤），正文关键词照常拦截
+hits=$({ git grep --cached -InE "$KW" -- . ':(exclude).githooks' 2>/dev/null || true; } | { grep -vE 'data:[a-zA-Z0-9/+.-]+;base64,' || true; })
 if [ -n "$hits" ]; then
   echo "$hits" >&2
   echo "命中内部关键词，commit 已拦下" >&2

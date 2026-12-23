@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>skills｜JasonDongx 的 Agent Skills 与实战产物</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-alt: #eeece4;
+      --ink: #171d1c;
+      --muted: #55605d;
+      --line: #d4d1c7;
+      --accent: #1f5673;
+      --accent-soft: #eaf1f5;
+      --warm: #9a4429;
+      --warm-soft: #f8efe9;
+      --sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1rem/1.75 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, p, ul, ol, pre, blockquote { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { color: #153c52; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    code, pre, .mono { font-family: var(--mono); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .skip {
+      position: absolute;
+      left: .75rem;
+      top: .5rem;
+      padding: .35rem .7rem;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      transform: translateY(-180%);
+      z-index: 40;
+    }
+    .skip:focus { transform: none; }
+
+    .shell {
+      width: min(72rem, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* 顶栏 */
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 245, 240, .92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: .8rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .55rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .brand-slug {
+      font-family: var(--mono);
+      font-size: 1rem;
+      letter-spacing: -.02em;
+    }
+    .brand-note {
+      font-size: .85rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: .92rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      padding-block: .2rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(2.4rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 1fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: end;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+      max-width: 15em;
+    }
+    .hero-lead {
+      margin-top: 1rem;
+      color: var(--muted);
+      max-width: 38em;
+      font-size: 1.05rem;
+    }
+    .hero-actions {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .55rem 1rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 600;
+      line-height: 1.3;
+      transition: border-color .15s ease, background-color .15s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #17445c;
+      border-color: #17445c;
+      color: #fff;
+    }
+
+    .hero-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1.15rem 1.25rem;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+      padding-bottom: .95rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .stat-num {
+      display: block;
+      font-family: var(--mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    .install-box {
+      margin-top: .95rem;
+    }
+    .install-label {
+      font-size: .84rem;
+      color: var(--muted);
+      margin-bottom: .35rem;
+    }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      padding: .45rem .55rem .45rem .7rem;
+    }
+    .cmd-row code {
+      flex: 1;
+      min-width: 0;
+      font-size: .8rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .cmd-row code::-webkit-scrollbar { display: none; }
+    .copy-btn {
+      flex: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: .24rem .58rem;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 区块头 */
+    .section {
+      padding-block: clamp(2.2rem, 4.5vw, 3.4rem);
+      border-bottom: 1px solid var(--line);
+    }
+    .section:last-of-type { border-bottom: 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      letter-spacing: -.02em;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-top: .25rem;
+      max-width: 44em;
+    }
+
+    /* 筛选条与搜索 */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .85rem 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+    .tab {
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: .34rem .78rem;
+      font-size: .88rem;
+      color: var(--muted);
+    }
+    .tab:hover { border-color: var(--accent); color: var(--accent); }
+    .tab[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+      font-weight: 600;
+    }
+    .search-input {
+      width: min(100%, 17.5rem);
+      padding: .42rem .72rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font: inherit;
+      font-size: .9rem;
+      color: var(--ink);
+    }
+    .search-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: -1px;
+    }
+
+    /* 产物展厅 */
+    .showcase-list {
+      display: grid;
+      gap: 1.15rem;
+    }
+    .showcase-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--warm);
+      padding: clamp(1.15rem, 2.6vw, 1.75rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(15rem, .85fr);
+      gap: 1.25rem 2rem;
+      align-items: start;
+    }
+    .showcase-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .45rem .7rem;
+      margin-bottom: .55rem;
+      font-size: .84rem;
+    }
+    .badge-warm {
+      background: var(--warm-soft);
+      color: var(--warm);
+      border: 1px solid #e3c8bd;
+      padding: .12rem .5rem;
+      font-weight: 600;
+    }
+    .skill-link-chip {
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      padding: .12rem .52rem;
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--accent);
+    }
+    .skill-link-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .showcase-item h3 {
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      line-height: 1.28;
+    }
+    .showcase-sub {
+      font-size: .9rem;
+      color: var(--muted);
+      margin-top: .25rem;
+    }
+    .showcase-summary {
+      margin-top: .8rem;
+      font-size: .96rem;
+    }
+    .highlights {
+      margin-top: .85rem;
+      padding-left: 1.15rem;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    .highlights li + li { margin-top: .25rem; }
+
+    .showcase-side {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 1rem 1.05rem;
+      display: grid;
+      gap: .65rem;
+    }
+    .showcase-side .btn { width: 100%; justify-content: center; }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      padding-top: .35rem;
+      border-top: 1px solid var(--line);
+    }
+    .tag {
+      font-size: .78rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: .1rem .45rem;
+    }
+
+    .extensibility-note {
+      margin-top: 1rem;
+      padding: .85rem 1.05rem;
+      border: 1px dashed var(--line);
+      background: rgba(255, 255, 255, .55);
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    /* Skills 目录 */
+    .skills-grid {
+      border-top: 1px solid var(--line);
+    }
+    .skill-row {
+      display: grid;
+      grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr) auto;
+      gap: .85rem 1.5rem;
+      align-items: start;
+      padding-block: 1.15rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .skill-id {
+      display: flex;
+      flex-direction: column;
+      gap: .2rem;
+    }
+    .skill-slug {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .skill-cn {
+      font-size: .9rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .skill-cat {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .skill-body p { font-size: .95rem; }
+    .trigger-row {
+      margin-top: .5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      align-items: center;
+    }
+    .trigger-label {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-right: .15rem;
+    }
+    .trigger-pill {
+      font-size: .8rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: .08rem .48rem;
+    }
+    .files-row {
+      margin-top: .45rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .file-chip {
+      font-family: var(--mono);
+      background: var(--surface-alt);
+      padding: .08rem .42rem;
+    }
+    .skill-actions {
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      align-items: flex-end;
+      min-width: 8.5rem;
+    }
+    .skill-actions .btn {
+      width: 100%;
+      justify-content: center;
+      padding: .42rem .75rem;
+      font-size: .86rem;
+    }
+    .empty-state {
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* 使用说明 */
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .usage-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1.15rem 1.25rem;
+    }
+    .usage-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: .55rem;
+    }
+    .usage-card pre {
+      margin-top: .6rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      padding: .7rem .85rem;
+      font-size: .82rem;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+    .usage-card ul {
+      padding-left: 1.15rem;
+      font-size: .92rem;
+      color: var(--muted);
+    }
+    .usage-card li + li { margin-top: .3rem; }
+
+    footer {
+      padding-block: 1.8rem 2.8rem;
+      color: var(--muted);
+      font-size: .88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .6rem 1.5rem;
+    }
+
+    /* 抽屉式 SKILL.md 阅读器 */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 29, 28, .42);
+      z-index: 50;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop[hidden] { display: none; }
+    .drawer {
+      width: min(52rem, 100vw);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(23, 29, 28, .12);
+    }
+    .drawer-head {
+      padding: 1rem 1.35rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg);
+    }
+    .drawer-title {
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+    .drawer-sub {
+      margin-top: .25rem;
+      font-size: .85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem .8rem;
+    }
+    .drawer-close {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: .35rem .72rem;
+      font-size: .88rem;
+      flex: none;
+    }
+    .drawer-close:hover { border-color: var(--accent); color: var(--accent); }
+    .drawer-toolbar {
+      padding: .65rem 1.35rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .45rem;
+      background: var(--surface);
+      font-size: .82rem;
+    }
+    .file-tab {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: .22rem .58rem;
+      font-family: var(--mono);
+      font-size: .78rem;
+    }
+    .file-tab[aria-current="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .drawer-body {
+      padding: 1.35rem 1.5rem 2.5rem;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+    }
+    .drawer-meta-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      padding: .8rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: .88rem;
+    }
+    .drawer-related {
+      margin-bottom: 1.25rem;
+      padding: .75rem 1rem;
+      background: var(--warm-soft);
+      border-left: 3px solid var(--warm);
+      font-size: .9rem;
+    }
+    .md-content h1, .md-content h2, .md-content h3, .md-content h4 {
+      margin-top: 1.45em;
+      margin-bottom: .5em;
+      line-height: 1.3;
+    }
+    .md-content h1:first-child, .md-content h2:first-child { margin-top: 0; }
+    .md-content h1 { font-size: 1.45rem; }
+    .md-content h2 { font-size: 1.18rem; padding-bottom: .25rem; border-bottom: 1px solid var(--line); }
+    .md-content h3 { font-size: 1.03rem; }
+    .md-content p + p, .md-content ul, .md-content ol, .md-content blockquote, .md-content pre, .md-content table {
+      margin-top: .75rem;
+    }
+    .md-content ul, .md-content ol { padding-left: 1.35rem; }
+    .md-content li + li { margin-top: .25rem; }
+    .md-content blockquote {
+      border-left: 3px solid var(--accent);
+      padding: .25rem 0 .25rem .9rem;
+      color: var(--muted);
+    }
+    .md-content code {
+      background: var(--surface-alt);
+      padding: .1rem .32rem;
+      font-size: .88em;
+    }
+    .md-content pre {
+      background: #1d2423;
+      color: #f3f2ed;
+      padding: .85rem 1rem;
+      overflow-x: auto;
+      font-size: .84rem;
+      line-height: 1.55;
+    }
+    .md-content pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+    .md-content table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+    .md-content th, .md-content td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: .42rem .5rem;
+    }
+    .md-content hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 1.25rem 0;
+    }
+
+    @media (max-width: 56rem) {
+      .hero { grid-template-columns: 1fr; }
+      .showcase-item { grid-template-columns: 1fr; }
+      .skill-row { grid-template-columns: 1fr; gap: .6rem; }
+      .skill-actions {
+        flex-direction: row;
+        align-items: center;
+        min-width: 0;
+      }
+      .skill-actions .btn { width: auto; }
+      .usage-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-slug">JasonDongx/skills</span>
+        <span class="brand-note">Agent Skills 与实战产物展厅</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#showcase">产物展厅</a>
+        <a href="#skills">Skills 清单</a>
+        <a href="#usage">本地安装</a>
+        <a href="https://github.com/JasonDongx/skills" target="_blank" rel="noopener">GitHub 仓库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">个人 Agent Skills 集合与生成的离线学习产物</h1>
+        <p class="hero-lead">遵循 Agent Skills 开放标准，跨 Claude Code / Codex / Cursor / Kiro 使用。这里既可以直接阅读每个 Skill 的完整说明与附属脚本，也能直接打开它们做出来的网页和原始 PDF。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#showcase">看已生成的产物</a>
+          <a class="btn" href="#skills">浏览全部 Skills</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="仓库概览与安装命令">
+        <div class="stats-row">
+          <div>
+            <span class="stat-num" id="stat-skills">—</span>
+            <span class="stat-label">可用 Skills</span>
+          </div>
+          <div>
+            <span class="stat-num" id="stat-artifacts">—</span>
+            <span class="stat-label">展厅产物</span>
+          </div>
+          <div>
+            <span class="stat-num">MIT</span>
+            <span class="stat-label">开源协议</span>
+          </div>
+        </div>
+        <div class="install-box">
+          <p class="install-label">一键克隆到本机公共 Skills 目录：</p>
+          <div class="cmd-row">
+            <code id="install-cmd">git clone https://github.com/JasonDongx/skills.git ~/.agents/skills</code>
+            <button type="button" class="copy-btn" data-copy="install-cmd">复制</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="showcase" aria-labelledby="showcase-title">
+      <div class="section-head">
+        <div>
+          <h2 id="showcase-title">产物展厅</h2>
+          <p class="section-desc">由本仓库 Skills 实际跑出来的作品与配套资料，点开即可在线体验，原论文 PDF 也同目录归档。</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="tabs" id="showcase-tabs" role="group" aria-label="产物分类筛选"></div>
+      </div>
+      <div class="showcase-list" id="showcase-list"></div>
+      <p class="extensibility-note"><strong>扩展方式：</strong>后续用 <code>paper-teaching-html</code>、<code>book-reading-html</code> 或 <code>read-full</code> 生成新页面时，把 HTML 与配套 PDF 放入 <code>showcase/</code> 对应目录，并在 <code>showcase/catalog.js</code> 追加一条记录，即可出现在这里。</p>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <div>
+          <h2 id="skills-title">Skills 清单</h2>
+          <p class="section-desc">点击任意 Skill 的「阅读 SKILL.md」，直接拉取当前仓库中的 Markdown 原文与配套参考文件。</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="tabs" id="skill-tabs" role="group" aria-label="Skill 分类筛选"></div>
+        <label>
+          <span class="skip">搜索 Skill</span>
+          <input type="search" id="skill-search" class="search-input" placeholder="搜名称、触发词或说明…">
+        </label>
+      </div>
+      <div class="skills-grid" id="skills-list"></div>
+    </section>
+
+    <section class="section" id="usage" aria-labelledby="usage-title">
+      <div class="section-head">
+        <div>
+          <h2 id="usage-title">本地安装与目录约定</h2>
+          <p class="section-desc">每个 Skill 放在独立子目录内，根目录只保留此预览页与说明文档，避免被识别成单个 Skill。</p>
+        </div>
+      </div>
+      <div class="usage-grid">
+        <div class="usage-card">
+          <h3>本地接入 Agent 工具</h3>
+          <p>Codex、Cursor、Kiro 原生读取 <code>~/.agents/skills</code>；Claude Code 补一条软链即可共用：</p>
+          <pre><code>git clone https://github.com/JasonDongx/skills.git ~/.agents/skills
+ln -s ~/.agents/skills ~/.claude/skills</code></pre>
+        </div>
+        <div class="usage-card">
+          <h3>仓库结构约定</h3>
+          <ul>
+            <li><code>&lt;skill-name&gt;/SKILL.md</code>：Skill 定义、触发条件与执行流程，可选附带 <code>references/</code>、<code>scripts/</code>、<code>assets/</code>。</li>
+            <li><code>showcase/</code>：存放实际生成的互动页面、原论文 PDF 与目录索引 <code>catalog.js</code>。</li>
+            <li><code>index.html</code>：GitHub Pages 静态预览入口，零构建依赖。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>JasonDongx · Agent Skills Repository</span>
+      <span>GitHub Pages 静态直出 · <a href="./README.md">README.md</a> · <a href="./LICENSE">MIT License</a></span>
+    </footer>
+  </main>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <div>
+          <h2 class="drawer-title" id="drawer-title">加载中…</h2>
+          <div class="drawer-sub" id="drawer-sub"></div>
+        </div>
+        <button type="button" class="drawer-close" id="drawer-close">关闭 (Esc)</button>
+      </div>
+      <div class="drawer-toolbar" id="drawer-toolbar"></div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <script src="./showcase/catalog.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const catalog = window.SKILLS_CATALOG;
+      if (!catalog) return;
+
+      const state = {
+        showcaseCat: 'all',
+        skillCat: 'all',
+        search: '',
+        activeSkill: null,
+        activeFile: null,
+        lastFocused: null
+      };
+
+      const esc = (str) => String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      const safeUrl = (url) => {
+        const u = String(url || '').trim();
+        if (/^(?:https?:\/\/|\.\/|\.\.\/|#)/i.test(u)) return u;
+        return '#';
+      };
+
+      // 统计数字
+      document.getElementById('stat-skills').textContent = String(catalog.skills.length);
+      document.getElementById('stat-artifacts').textContent = String(catalog.showcase.length);
+
+      // 复制命令
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const target = document.getElementById(btn.dataset.copy);
+          if (!target) return;
+          const text = target.textContent.trim();
+          try {
+            await navigator.clipboard.writeText(text);
+            const prev = btn.textContent;
+            btn.textContent = '已复制';
+            setTimeout(() => { btn.textContent = prev; }, 1600);
+          } catch {
+            btn.textContent = '请手动复制';
+          }
+        });
+      });
+
+      // 渲染产物展厅分类（仅显示有数据的分类，保证零空标签，新增类型自动出现）
+      const showcaseTabsEl = document.getElementById('showcase-tabs');
+      const showcaseListEl = document.getElementById('showcase-list');
+
+      const renderShowcaseTabs = () => {
+        const activeCats = new Set(catalog.showcase.map((item) => item.category));
+        const visibleTabs = catalog.showcaseCategories.filter(
+          (c) => c.id === 'all' || activeCats.has(c.id)
+        );
+        showcaseTabsEl.innerHTML = visibleTabs.map((c) => `
+          <button type="button" class="tab" data-cat="${esc(c.id)}" aria-pressed="${state.showcaseCat === c.id}">
+            ${esc(c.label)}
+          </button>
+        `).join('');
+        showcaseTabsEl.querySelectorAll('.tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.showcaseCat = btn.dataset.cat;
+            renderShowcaseTabs();
+            renderShowcaseList();
+          });
+        });
+      };
+
+      const renderShowcaseList = () => {
+        const items = catalog.showcase.filter(
+          (item) => state.showcaseCat === 'all' || item.category === state.showcaseCat
+        );
+        if (!items.length) {
+          showcaseListEl.innerHTML = '<div class="empty-state">当前分类下还没有产物。</div>';
+          return;
+        }
+        showcaseListEl.innerHTML = items.map((item) => {
+          const skillObj = catalog.skills.find((s) => s.name === item.skill);
+          const skillLabel = skillObj ? `${skillObj.name} · ${skillObj.displayName}` : item.skill;
+          const actionsHtml = item.artifacts.map((a) => {
+            const cls = a.kind === 'primary' ? 'btn btn-primary' : 'btn';
+            const ext = a.kind === 'external' ? ' target="_blank" rel="noopener"' : '';
+            return `<a class="${cls}" href="${esc(safeUrl(a.url))}"${ext}>${esc(a.label)}</a>`;
+          }).join('');
+          const highlightsHtml = (item.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('');
+          const tagsHtml = (item.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+          return `
+            <article class="showcase-item" id="artifact-${esc(item.id)}">
+              <div>
+                <div class="showcase-meta">
+                  <span class="badge-warm">${esc(item.categoryLabel)}</span>
+                  <button type="button" class="skill-link-chip" data-open-skill="${esc(item.skill)}">由 ${esc(skillLabel)} 生成</button>
+                  ${item.readingTime ? `<span class="mono" style="color:var(--muted)">${esc(item.readingTime)}</span>` : ''}
+                </div>
+                <h3>${esc(item.title)}</h3>
+                <p class="showcase-sub">${esc(item.meta)}</p>
+                <p class="showcase-summary">${esc(item.summary)}</p>
+                ${highlightsHtml ? `<ul class="highlights">${highlightsHtml}</ul>` : ''}
+              </div>
+              <div class="showcase-side">
+                ${actionsHtml}
+                ${tagsHtml ? `<div class="tag-row">${tagsHtml}</div>` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        showcaseListEl.querySelectorAll('[data-open-skill]').forEach((btn) => {
+          btn.addEventListener('click', () => openSkillDrawer(btn.dataset.openSkill, null, btn));
+        });
+      };
+
+      // 渲染 Skills 分类与列表
+      const skillTabsEl = document.getElementById('skill-tabs');
+      const skillsListEl = document.getElementById('skills-list');
+      const skillSearchEl = document.getElementById('skill-search');
+
+      const renderSkillTabs = () => {
+        skillTabsEl.innerHTML = catalog.skillCategories.map((c) => `
+          <button type="button" class="tab" data-cat="${esc(c.id)}" aria-pressed="${state.skillCat === c.id}">
+            ${esc(c.label)}
+          </button>
+        `).join('');
+        skillTabsEl.querySelectorAll('.tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.skillCat = btn.dataset.cat;
+            renderSkillTabs();
+            renderSkillsList();
+          });
+        });
+      };
+
+      const renderSkillsList = () => {
+        const q = state.search.trim().toLowerCase();
+        const list = catalog.skills.filter((s) => {
+          if (state.skillCat !== 'all' && s.category !== state.skillCat) return false;
+          if (!q) return true;
+          const hay = [s.name, s.displayName, s.category, s.summary, ...(s.triggers || [])].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (!list.length) {
+          skillsListEl.innerHTML = '<div class="empty-state">没有匹配的 Skill，换个关键词试试。</div>';
+          return;
+        }
+
+        skillsListEl.innerHTML = list.map((s) => {
+          const triggers = (s.triggers || []).map((t) => `<span class="trigger-pill">${esc(t)}</span>`).join('');
+          const extras = (s.files || []).filter((f) => !f.endsWith('/SKILL.md'));
+          const filesHtml = extras.map((f) => `<span class="file-chip">${esc(f.replace(`${s.name}/`, ''))}</span>`).join('');
+          const relatedCount = (s.relatedShowcaseIds || []).length;
+          return `
+            <article class="skill-row">
+              <div class="skill-id">
+                <span class="skill-slug">${esc(s.name)}</span>
+                <span class="skill-cn">${esc(s.displayName)}</span>
+                <span class="skill-cat">${esc(s.category)}${s.source ? ` · ${esc(s.source)}` : ''}</span>
+              </div>
+              <div class="skill-body">
+                <p>${esc(s.summary)}</p>
+                ${triggers ? `<div class="trigger-row"><span class="trigger-label">常见触发：</span>${triggers}</div>` : ''}
+                ${filesHtml || relatedCount ? `
+                  <div class="files-row">
+                    ${filesHtml ? `<span>附属文件：</span>${filesHtml}` : ''}
+                    ${relatedCount ? `<span class="file-chip">关联产物 × ${relatedCount}</span>` : ''}
+                  </div>` : ''}
+              </div>
+              <div class="skill-actions">
+                <button type="button" class="btn" data-open-skill="${esc(s.name)}">阅读 SKILL.md</button>
+                <a class="btn" href="${esc(catalog.repo.repoUrl)}/tree/${esc(catalog.repo.branch)}/${esc(s.name)}" target="_blank" rel="noopener">GitHub 源码</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        skillsListEl.querySelectorAll('[data-open-skill]').forEach((btn) => {
+          btn.addEventListener('click', () => openSkillDrawer(btn.dataset.openSkill, null, btn));
+        });
+      };
+
+      skillSearchEl.addEventListener('input', () => {
+        state.search = skillSearchEl.value;
+        renderSkillsList();
+      });
+
+      // 轻量 Markdown 解析器（处理 frontmatter、代码块、标题、表格、引用、列表）
+      const parseFrontmatter = (raw) => {
+        const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+        if (!match) return { meta: null, body: raw };
+        const meta = {};
+        match[1].split(/\r?\n/).forEach((line) => {
+          const kv = line.match(/^([a-zA-Z0-9_-]+)\s*:\s*(.*)$/);
+          if (kv) meta[kv[1]] = kv[2].replace(/^["']|["']$/g, '').trim();
+        });
+        return { meta, body: match[2] };
+      };
+
+      const inlineMd = (line) => {
+        const codeTokens = [];
+        let s = line.replace(/`([^`]+)`/g, (_, code) => {
+          codeTokens.push(`<code>${esc(code)}</code>`);
+          return `\u0000CODE${codeTokens.length - 1}\u0000`;
+        });
+        s = esc(s);
+        s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+          const href = safeUrl(url);
+          const ext = /^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : '';
+          return `<a href="${esc(href)}"${ext}>${label}</a>`;
+        });
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeTokens[Number(idx)]);
+        return s;
+      };
+
+      const renderMarkdown = (raw) => {
+        const { meta, body } = parseFrontmatter(raw);
+        const lines = body.replace(/\r\n/g, '\n').split('\n');
+        const out = [];
+        let i = 0;
+
+        while (i < lines.length) {
+          const line = lines[i];
+          if (!line.trim()) { i++; continue; }
+
+          // Fenced code block
+          const fence = line.match(/^```(.*)$/);
+          if (fence) {
+            const buf = [];
+            i++;
+            while (i < lines.length && !/^```/.test(lines[i])) {
+              buf.push(lines[i]);
+              i++;
+            }
+            i++;
+            out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`);
+            continue;
+          }
+
+          // Heading
+          const heading = line.match(/^(#{1,4})\s+(.*)$/);
+          if (heading) {
+            const lvl = heading[1].length;
+            out.push(`<h${lvl}>${inlineMd(heading[2])}</h${lvl}>`);
+            i++;
+            continue;
+          }
+
+          // Horizontal rule
+          if (/^---+$/.test(line.trim())) {
+            out.push('<hr>');
+            i++;
+            continue;
+          }
+
+          // Blockquote
+          if (/^>\s?/.test(line)) {
+            const buf = [];
+            while (i < lines.length && /^>\s?/.test(lines[i])) {
+              buf.push(lines[i].replace(/^>\s?/, ''));
+              i++;
+            }
+            out.push(`<blockquote><p>${buf.map(inlineMd).join('<br>')}</p></blockquote>`);
+            continue;
+          }
+
+          // Table
+          if (line.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) {
+            const parseRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+            const headers = parseRow(line);
+            i += 2;
+            const rows = [];
+            while (i < lines.length && lines[i].includes('|') && lines[i].trim()) {
+              rows.push(parseRow(lines[i]));
+              i++;
+            }
+            const thead = `<thead><tr>${headers.map((h) => `<th>${inlineMd(h)}</th>`).join('')}</tr></thead>`;
+            const tbody = `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inlineMd(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+            out.push(`<table>${thead}${tbody}</table>`);
+            continue;
+          }
+
+          // Unordered list
+          if (/^\s*[-*]\s+/.test(line)) {
+            const items = [];
+            while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+              items.push(`<li>${inlineMd(lines[i].replace(/^\s*[-*]\s+/, ''))}</li>`);
+              i++;
+            }
+            out.push(`<ul>${items.join('')}</ul>`);
+            continue;
+          }
+
+          // Ordered list
+          if (/^\s*\d+\.\s+/.test(line)) {
+            const items = [];
+            while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+              items.push(`<li>${inlineMd(lines[i].replace(/^\s*\d+\.\s+/, ''))}</li>`);
+              i++;
+            }
+            out.push(`<ol>${items.join('')}</ol>`);
+            continue;
+          }
+
+          // Paragraph
+          const para = [];
+          while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !/^(#{1,4}\s|```|>\s?|\s*[-*]\s+|\s*\d+\.\s+|---+$)/.test(lines[i])
+          ) {
+            para.push(lines[i]);
+            i++;
+          }
+          out.push(`<p>${para.map(inlineMd).join(' ')}</p>`);
+        }
+
+        return { meta, html: out.join('\n') };
+      };
+
+      // 抽屉阅读器
+      const backdropEl = document.getElementById('drawer-backdrop');
+      const drawerTitleEl = document.getElementById('drawer-title');
+      const drawerSubEl = document.getElementById('drawer-sub');
+      const drawerToolbarEl = document.getElementById('drawer-toolbar');
+      const drawerBodyEl = document.getElementById('drawer-body');
+      const drawerCloseEl = document.getElementById('drawer-close');
+
+      const loadFileIntoDrawer = async (skill, filePath) => {
+        state.activeFile = filePath;
+        drawerToolbarEl.querySelectorAll('.file-tab').forEach((tab) => {
+          tab.setAttribute('aria-current', tab.dataset.file === filePath ? 'true' : 'false');
+        });
+
+        const related = (skill.relatedShowcaseIds || [])
+          .map((id) => catalog.showcase.find((item) => item.id === id))
+          .filter(Boolean);
+
+        const relatedHtml = related.length
+          ? `<div class="drawer-related">
+               <strong>由这个 Skill 生成的展厅产物：</strong>
+               ${related.map((r) => `<a href="${esc(safeUrl(r.entryUrl))}">${esc(r.title)}</a>`).join(' · ')}
+             </div>`
+          : '';
+
+        if (filePath.endsWith('.html')) {
+          drawerBodyEl.innerHTML = `
+            ${relatedHtml}
+            <div class="drawer-meta-box">
+              <p>这是一个独立的 HTML 模板/示例文件：<code>${esc(filePath)}</code></p>
+              <p style="margin-top:.6rem"><a class="btn btn-primary" href="./${esc(filePath)}" target="_blank" rel="noopener">在新标签页打开预览</a></p>
+            </div>
+          `;
+          return;
+        }
+
+        drawerBodyEl.innerHTML = `${relatedHtml}<p style="color:var(--muted)">正在读取 <code>${esc(filePath)}</code>…</p>`;
+
+        try {
+          const res = await fetch(`./${filePath}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+
+          if (filePath.endsWith('.md')) {
+            const { meta, html } = renderMarkdown(text);
+            const metaBox = meta
+              ? `<div class="drawer-meta-box">
+                   <strong>Frontmatter：</strong>
+                   ${Object.entries(meta).map(([k, v]) => `<span class="file-chip">${esc(k)}: ${esc(v)}</span>`).join(' ')}
+                 </div>`
+              : '';
+            drawerBodyEl.innerHTML = `${relatedHtml}${metaBox}<div class="md-content">${html}</div>`;
+          } else {
+            drawerBodyEl.innerHTML = `${relatedHtml}<div class="md-content"><pre><code>${esc(text)}</code></pre></div>`;
+          }
+        } catch {
+          const ghFileUrl = `${catalog.repo.repoUrl}/blob/${catalog.repo.branch}/${filePath}`;
+          drawerBodyEl.innerHTML = `
+            ${relatedHtml}
+            <div class="drawer-meta-box">
+              <p><strong>无法直接读取文件正文</strong>（通常是因为使用 <code>file://</code> 本地双击打开触发了浏览器跨域限制）。</p>
+              <p style="margin-top:.45rem">在 GitHub Pages 上或本机执行 <code>python3 -m http.server</code> 访问即可实时渲染完整文档，也可以直接前往 GitHub 查看源文件。</p>
+              <p style="margin-top:.6rem"><a class="btn" href="${esc(ghFileUrl)}" target="_blank" rel="noopener">在 GitHub 打开 ${esc(filePath)}</a></p>
+            </div>
+            <div class="md-content">
+              <h2>${esc(skill.name)} · ${esc(skill.displayName)}</h2>
+              <p>${esc(skill.summary)}</p>
+              <p><strong>触发词：</strong>${(skill.triggers || []).map((t) => `<code>${esc(t)}</code>`).join('、')}</p>
+            </div>
+          `;
+        }
+      };
+
+      const openSkillDrawer = (skillName, filePath, triggerEl) => {
+        const skill = catalog.skills.find((s) => s.name === skillName);
+        if (!skill) return;
+
+        state.activeSkill = skill;
+        state.lastFocused = triggerEl || document.activeElement;
+
+        drawerTitleEl.textContent = `${skill.name} · ${skill.displayName}`;
+        drawerSubEl.innerHTML = `
+          <span>分类：${esc(skill.category)}</span>
+          ${skill.version ? `<span>版本：${esc(skill.version)}</span>` : ''}
+          ${skill.source ? `<span>来源：${esc(skill.source)}</span>` : ''}
+          <a href="${esc(catalog.repo.repoUrl)}/tree/${esc(catalog.repo.branch)}/${esc(skill.name)}" target="_blank" rel="noopener">在 GitHub 打开目录</a>
+        `;
+
+        const files = skill.files || [`${skill.name}/SKILL.md`];
+        drawerToolbarEl.innerHTML = files.map((f) => {
+          const shortName = f.replace(`${skill.name}/`, '');
+          return `<button type="button" class="file-tab" data-file="${esc(f)}">${esc(shortName)}</button>`;
+        }).join('');
+        drawerToolbarEl.querySelectorAll('.file-tab').forEach((tab) => {
+          tab.addEventListener('click', () => loadFileIntoDrawer(skill, tab.dataset.file));
+        });
+
+        backdropEl.hidden = false;
+        document.body.style.overflow = 'hidden';
+        history.replaceState(null, '', `#skill=${encodeURIComponent(skill.name)}`);
+        loadFileIntoDrawer(skill, filePath || files[0]);
+        drawerCloseEl.focus();
+      };
+
+      const closeDrawer = () => {
+        if (backdropEl.hidden) return;
+        backdropEl.hidden = true;
+        document.body.style.overflow = '';
+        state.activeSkill = null;
+        if (location.hash.startsWith('#skill=')) {
+          history.replaceState(null, '', '#skills');
+        }
+        if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
+          state.lastFocused.focus();
+        }
+      };
+
+      drawerCloseEl.addEventListener('click', closeDrawer);
+      backdropEl.addEventListener('click', (e) => {
+        if (e.target === backdropEl) closeDrawer();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !backdropEl.hidden) closeDrawer();
+      });
+
+      // 初始化
+      renderShowcaseTabs();
+      renderShowcaseList();
+      renderSkillTabs();
+      renderSkillsList();
+
+      if (location.hash.startsWith('#skill=')) {
+        const targetSkill = decodeURIComponent(location.hash.slice('#skill='.length));
+        openSkillDrawer(targetSkill);
+      }
+    })();
+  </script>
+</body>
+</html>

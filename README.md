@@ -2,6 +2,8 @@
 
 张国栋（[@JasonDongx](https://github.com/JasonDongx)）的个人 Agent Skills 集合，遵循 [Agent Skills](https://agentskills.io) 开放标准，跨 Claude Code / Codex / Cursor / Kiro 等工具使用。
 
+- **在线预览（GitHub Pages）**：<https://jasondongx.github.io/skills/>（可浏览全部 Skill 文档与生成的实战产物）
+
 ## 包含
 
 | Skill | 一句话 | 触发 |
@@ -16,13 +18,23 @@
 | [read-full](read-full/SKILL.md) | 长文 / 报告 / PDF / 网页完整精译成中文，产出单文件 HTML | 「精译」「完整翻译」 |
 | [read-quick](read-quick/SKILL.md) | 先判断长文值不值得读，再给对应压缩版 | 「总结」「太长了」 |
 
+## 产物展厅（`showcase/`）
+
+`showcase/` 用于归档由本仓库 Skills 实际生成的离线学习网页及其配套原文，并在 GitHub Pages 预览页中统一展示：
+
+| 产物 | 生成 Skill | 内容 |
+|---|---|---|
+| [ResNet｜为什么加深了，反而更难训？](showcase/papers/resnet/resnet-teaching.html) | `paper-teaching-html` | 互动论文精读页，同目录附原论文 [resnet-2015.pdf](showcase/papers/resnet/resnet-2015.pdf) |
+
+新增产物时，将文件放到 `showcase/` 对应子目录，并在 `showcase/catalog.js` 追加一条记录即可。
+
 ## 约定
 
 - 一个 skill 一个目录：`<name>/SKILL.md`，目录名 = frontmatter 的 `name`，kebab-case。
 - `description` 写清「什么时候用」，模型靠它决定是否加载。
 - 辅助文件放 skill 目录内：`references/`（长文档）、`scripts/`（脚本）、`assets/`（静态资源）。
+- 根目录只放 GitHub Pages 入口 `index.html`、`showcase/` 与仓库说明，**不放 `SKILL.md`**，否则整个仓库会被当成一个 skill。
 - 不放公司内部相关内容（内部系统、地址、流程）——这是公开仓库。
-- 根目录不放 `SKILL.md`，否则整个仓库会被当成一个 skill。
 
 ## 使用
 
